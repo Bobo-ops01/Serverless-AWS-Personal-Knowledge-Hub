@@ -1,0 +1,14 @@
+# Terraform working files and state
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Generated archives and local secrets
+*.zip
+.env
