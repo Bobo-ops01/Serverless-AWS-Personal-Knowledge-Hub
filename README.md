@@ -157,7 +157,34 @@ This project provides an opportunity to gain practical experience with:
 
 **Status: In Progress**
 
-This repository documents the development journey of a serverless personal knowledge hub, from infrastructure provisioning to application deployment.
+The Terraform-managed DynamoDB table and initial Python Lambda API code are in place. The handler supports CRUD operations for notes, learning goals, and resources, and has local unit tests. Lambda and API Gateway have not yet been provisioned through Terraform, and the frontend is not yet implemented.
+
+The API is not deployed. It does not yet include authentication; do not expose it publicly until access control is added and tested.
+
+### Run the backend tests
+
+From the repository root:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements-dev.txt
+python3 -m pytest -q
+```
+
+### Planned API routes
+
+| Method | Route | Purpose |
+|---|---|---|
+| GET | `/health` | Health check |
+| GET, POST | `/notes` | List or create notes |
+| GET, PUT, DELETE | `/notes/{id}` | Read, update, or delete a note |
+| GET, POST | `/goals` | List or create learning goals |
+| GET, PUT, DELETE | `/goals/{id}` | Read, update, or delete a goal |
+| GET, POST | `/resources` | List or create study resources |
+| GET, PUT, DELETE | `/resources/{id}` | Read, update, or delete a resource |
+
+These are handler routes; they will become callable over HTTPS after API Gateway is configured and deployed.
 
 More implementation details, architecture diagrams, screenshots, and technical documentation will be added as the project progresses.
 

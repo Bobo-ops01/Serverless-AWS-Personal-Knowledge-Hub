@@ -66,7 +66,10 @@ The following reflects the repository's current layout and the planned Terraform
 ```text
 Serverless-AWS-Personal-Knowledge-Hub/
 ├── lambda/
-│   └── app.py
+│   └── app.py              # CRUD handler for notes, goals, and resources
+├── tests/
+│   └── test_app.py
+├── requirements-dev.txt
 ├── terraform/
 │   ├── dynamodb.tf
 │   ├── providers.tf
@@ -95,4 +98,4 @@ The layout may evolve as the implementation grows. Terraform state, `.terraform/
 4. Add API Gateway integration and Lambda invoke permissions.
 5. Apply the reviewed plan, test the deployed HTTPS endpoint, and document its URL and supported operations.
 
-The handler currently returns a basic health-check response. DynamoDB operations and API Gateway infrastructure are planned and are not yet implemented. Do not apply Terraform until the plan has been reviewed.
+The handler now implements health-check and CRUD routes for notes, goals, and resources, with local unit tests. The handler uses the existing DynamoDB table's `PK`/`SK` key schema. Lambda, its IAM role, API Gateway, and deployment wiring are still planned and are not yet provisioned. The API has no authentication yet and must not be exposed publicly until access control is implemented. Do not apply Terraform until the plan has been reviewed.
